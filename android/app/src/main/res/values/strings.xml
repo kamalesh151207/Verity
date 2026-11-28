@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Verity</string>
+    <string name="title_activity_main">Verity</string>
+    <string name="package_name">com.verity.kirana</string>
+    <string name="custom_url_scheme">com.verity.kirana</string>
+</resources>
