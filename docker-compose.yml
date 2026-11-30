@@ -1,0 +1,11 @@
+services:
+  verity:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: verity-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped

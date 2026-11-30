@@ -88,13 +88,36 @@ Verity guarantees strict language synchronization:
 
 ---
 
-## 5. Getting Started & Running Locally
+## 5. Quick Start & Startup Instructions
 
-### Prerequisites
+Verity is designed for zero-friction setup: **no `.env` file, database setup, or secret API keys are required**. The app is ready to run immediately.
+
+### Option A: One-Command Docker Startup (Recommended)
+
+Build and launch the application container with one command:
+
+```bash
+docker compose up --build
+```
+
+- **Mapped Port**: `3000:3000`
+- **Application URL**: [http://localhost:3000](http://localhost:3000)
+- **Container Networking**: Vite is configured with `host: '0.0.0.0'` and `strictPort: true` so the container strictly serves port 3000 without silent port fallbacks.
+
+To stop the container:
+```bash
+docker compose down
+```
+
+---
+
+### Option B: Local Node.js Development Workflow
+
+#### Prerequisites
 - Node.js (v18, v20, or v22)
 - npm (v9+)
 
-### Installation & Development Server
+#### Installation & Startup
 ```bash
 # Clone or navigate to the repository
 cd VERITY
@@ -106,11 +129,20 @@ npm install
 npm run dev
 ```
 
-App runs on:
+The application will be accessible at:
 ```
 http://localhost:3000
 ```
-*(If port 3000 is occupied, Vite will serve on http://localhost:3001)*
+
+---
+
+### Environment Variables & Zero-Config Guarantee
+
+- Verity is an **offline-first, client-side application** utilizing the native W3C Web Speech API and browser LocalStorage.
+- **No secret keys or `.env` files are required** for core functionality.
+- A [.env.example](file:///.env.example) file is provided for reference with safe defaults (`PORT=3000`). If any optional environment variable is absent, safe fallbacks are used and startup is never blocked.
+
+---
 
 ### Run Automated Tests
 ```bash
@@ -123,7 +155,7 @@ npm run test
 # Type check and build optimized bundle
 npm run build
 
-# Preview production build locally
+# Preview production build locally on port 3000
 npm run preview
 ```
 
